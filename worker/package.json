@@ -1,0 +1,10 @@
+{
+  "name": "video-platform-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Launcher that runs the transcode worker from server/src/queues/worker-runner.js. All real deps live in server/.",
+  "scripts": {
+    "dev": "cd ../server && npm run dev:worker",
+    "start": "cd ../server && npm run start:worker"
+  }
+}
