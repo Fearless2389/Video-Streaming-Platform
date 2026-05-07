@@ -1,9 +1,9 @@
-'use strict';
+"use strict";
 
-const { Queue, QueueEvents } = require('bullmq');
-const { createRedis } = require('../config/redis');
+const { Queue, QueueEvents } = require("bullmq");
+const { createRedis } = require("../config/redis");
 
-const QUEUE_NAME = 'transcode';
+const QUEUE_NAME = "transcode";
 
 let _queue;
 let _events;
@@ -14,7 +14,7 @@ function getQueue() {
       connection: createRedis(),
       defaultJobOptions: {
         attempts: 3,
-        backoff: { type: 'exponential', delay: 5000 },
+        backoff: { type: "exponential", delay: 5000 },
         removeOnComplete: { count: 1000 },
         removeOnFail: { count: 1000 },
       },
@@ -33,9 +33,9 @@ function getQueueEvents() {
 async function enqueueTranscode({ videoId, sourcePath }) {
   const q = getQueue();
   return q.add(
-    'transcode-video',
+    "transcode-video",
     { videoId, sourcePath },
-    { jobId: `transcode:${videoId}` }, // dedupe by videoId
+    { jobId: `transcode-${videoId}` }, // dedupe by videoId
   );
 }
 
